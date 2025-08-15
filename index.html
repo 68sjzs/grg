@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Select Items</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Splash Screen */
+    #splash {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: white;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+        animation: fadeIn 0.8s ease-in-out;
+    }
+    #splash img {
+        max-width: 200px;
+        animation: scaleUp 1.5s ease-in-out;
+    }
+    #splash h1 {
+        margin-top: 20px;
+        font-size: 2.5rem;
+        font-weight: bold;
+        color: #333;
+        letter-spacing: 2px;
+        animation: fadeText 1.5s ease-in-out;
+    }
+
+    /* Main Content */
+    #main-content {
+        display: none;
+        min-height: 100vh;
+        padding: 40px;
+        background: linear-gradient(to bottom, rgba(0,0,0,0.5), rgba(0,0,0,0.8)),
+                    url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+        color: white;
+        text-align: center;
+    }
+    #main-content h1 {
+        font-size: 2.5rem;
+        margin-bottom: 30px;
+        text-shadow: 2px 2px 5px rgba(0,0,0,0.6);
+    }
+
+    /* Item Cards */
+    .item-container {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        flex-wrap: wrap;
+    }
+    .item-card {
+        background: rgba(255, 255, 255, 0.9);
+        color: #333;
+        border-radius: 15px;
+        width: 280px;
+        padding: 20px;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        text-decoration: none;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .item-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+    .item-card img {
+        max-width: 100px;
+        margin-bottom: 15px;
+    }
+    .item-card h2 {
+        font-size: 1.3rem;
+        margin-bottom: 10px;
+    }
+    .item-card p {
+        font-size: 0.95rem;
+        color: #555;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    @keyframes scaleUp {
+        0% { transform: scale(0.8); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes fadeText {
+        0% { opacity: 0; transform: translateY(20px); }
+        100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 📱 Mobile Friendly Styling */
+    @media (max-width: 768px) {
+        #main-content {
+            padding: 20px;
+        }
+        #main-content h1 {
+            font-size: 2rem;
+        }
+        .item-container {
+            gap: 20px;
+        }
+        .item-card {
+            width: 90%;
+            max-width: 350px;
+            padding: 15px;
+        }
+        .item-card img {
+            max-width: 80px;
+        }
+        .item-card h2 {
+            font-size: 1.1rem;
+        }
+        .item-card p {
+            font-size: 0.85rem;
+        }
+    }
+
+    @media (max-width: 480px) {
+        #splash img {
+            max-width: 150px;
+        }
+        #splash h1 {
+            font-size: 1.8rem;
+        }
+        #main-content h1 {
+            font-size: 1.5rem;
+        }
+        .item-card {
+            padding: 12px;
+        }
+        .item-card img {
+            max-width: 70px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<!-- Splash Screen -->
+<div id="splash">
+    <img src="WhatsApp Image 2025-08-10 at 11.23.13_36d25395.jpg" alt="Logo">
+    <h1>STARK</h1>
+</div>
+
+<!-- Main Content -->
+<div id="main-content">
+    <h1>Choose an Item</h1>
+    <div class="item-container">
+        <a href="details.html?title=Helmet" class="item-card">
+            <img src="helmet-icon-in-white-background-free-vector.jpg" alt="Helmet">
+            <h2>Helmet</h2>
+            <p>Essential safety gear for riders, workers, and sports enthusiasts.</p>
+        </a>
+        <a href="details.html?title=Drone" class="item-card">
+            <img src="1000_F_222708512_cDDZ0gAz4sEjjh3W8tPkj2t23QLrWb0y.jpg" alt="Drone">
+            <h2>Drone</h2>
+            <p>Capture stunning aerial shots and explore the skies with ease.</p>
+        </a>
+        <a href="details.html?title=Eyewear" class="item-card">
+            <img src="png-clipart-personal-protective-equipment-goggles-safety-sign-eye-protection-glasses-warning-sign-logo.png" alt="Eyewear">
+            <h2>Eyewear</h2>
+            <p>Stylish and protective eyewear for vision clarity and eye safety.</p>
+        </a>
+        <a href="details.html?title=Footwear" class="item-card">
+            <img src="stylish-black-canvas-shoes-vector-724321.jpg" alt="Footwear">
+            <h2>Footwear</h2>
+            <p>Durable, tactical, and comfortable boots for all terrains.</p>
+        </a>
+    </div>
+</div>
+
+<script>
+// Save items in localStorage for details page with themed backgrounds
+let contents = [
+    {
+        title: "Helmet",
+        details: `<h2>Transformative Impact of Smart Helmets Across Military Operations</h2> ...`, 
+        image: "helmet-icon-in-white-background-free-vector.jpg",
+        background: "pngtree-highquality-photograph-of-a-motorcycle-helmet-positioned-on-bikes-front-view-photo-image_39715890.jpg"
+    },
+    {
+        title: "Drone",
+        details: `<h2>Next-Generation Military Drone Systems</h2> ...`,
+        image: "1000_F_222708512_cDDZ0gAz4sEjjh3W8tPkj2t23QLrWb0y.jpg",
+        background: "Drones 1600x800.webp"
+    },
+    {
+        title: "Eyewear",
+        details: `<h2>The Future of Eyewear: Ultra-Tech Smart Glasses with AI Assistance</h2>
+        <ul>
+            <li>Real-time language translation</li>
+            <li>Holographic projections for navigation</li>
+            <li>Built-in cameras with AR overlays</li>
+            <li>UV & blue light protection</li>
+            <li>AI-powered hazard detection</li>
+        </ul>`,
+        image: "png-clipart-personal-protective-equipment-goggles-safety-sign-eye-protection-glasses-warning-sign-logo.png",
+        background: "eyewear-bg.jpg"
+    },
+    {
+        title: "Footwear",
+        details: `<h2>Advanced Military & Tactical Footwear</h2>
+        <ul>
+            <li>Shock-absorbing soles for impact reduction</li>
+            <li>Waterproof & breathable material</li>
+            <li>Thermal regulation for all climates</li>
+            <li>Reinforced steel toe for protection</li>
+            <li>Anti-slip grip for rugged terrains</li>
+            <li>Integrated GPS tracker for location safety</li>
+        </ul>
+        <p><b>Strategic Advantages:</b> Enhanced mobility, reduced fatigue, and improved operational efficiency in challenging environments.</p>`,
+        image: "stylish-black-canvas-shoes-vector-724321.jpg",
+        background: "stylish-black-canvas-shoes-vector-724321.jpg"
+    }
+];
+localStorage.setItem("contents", JSON.stringify(contents));
+
+// Show splash for 2 seconds
+setTimeout(() => {
+    document.getElementById("splash").style.display = "none";
+    document.getElementById("main-content").style.display = "block";
+}, 2000);
+</script>
+
+</body>
+</html>

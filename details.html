@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Item Details</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-size: cover;
+        background-position: center;
+        color: #fff;
+    }
+    .content {
+        padding: 40px;
+        background: rgba(0,0,0,0.6);
+        min-height: 100vh;
+        box-sizing: border-box;
+    }
+    h1 {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+    }
+    h2, h3 {
+        color: #ffcc00;
+    }
+    p, li {
+        color: #ddd;
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+    table {
+        border-collapse: collapse;
+        width: 100%;
+        margin: 20px 0;
+        overflow-x: auto;
+        display: block; /* Makes table scrollable on mobile */
+    }
+    table, th, td {
+        border: 1px solid #fff;
+    }
+    th, td {
+        padding: 8px;
+        text-align: left;
+    }
+
+    /* Mobile responsiveness */
+    @media (max-width: 768px) {
+        .content {
+            padding: 20px;
+        }
+        h1 {
+            font-size: 2rem;
+        }
+        h2 {
+            font-size: 1.5rem;
+        }
+        h3 {
+            font-size: 1.25rem;
+        }
+        p, li {
+            font-size: 0.95rem;
+        }
+        table, th, td {
+            font-size: 0.85rem;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .content {
+            padding: 15px;
+        }
+        h1 {
+            font-size: 1.8rem;
+        }
+        h2 {
+            font-size: 1.3rem;
+        }
+        h3 {
+            font-size: 1.1rem;
+        }
+        p, li {
+            font-size: 0.9rem;
+        }
+        table, th, td {
+            font-size: 0.8rem;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="content" id="details-container">
+    <!-- Dynamic content will be injected here -->
+</div>
+
+<script>
+// Data for all items
+const contents = [
+    {
+         title: "Helmet",
+        details: `
+<h2>Transformative Impact of Smart Helmets Across Military Operations</h2>
+<h3>1. Tactical Combat Enhancement</h3>
+<ul>
+<li><b>Situational Awareness Revolution</b>
+<ul>
+<li>360° augmented reality battlefield visualization</li>
+<li>Real-time blue force tracking with &lt;50ms latency</li>
+<li>Automatic threat classification (90% accuracy for IED detection)</li>
+</ul></li>
+<li><b>Weapons System Integration</b>
+<ul>
+<li>HUD-enabled target acquisition (3x faster engagement)</li>
+<li>Smart scopes syncing with helmet displays</li>
+<li>Voice-controlled drone swarm coordination</li>
+</ul></li>
+</ul>
+
+<h3>2. Special Operations Capabilities</h3>
+<ul>
+<li>Subvocal communication (no radio transmissions)</li>
+<li>Night vision with thermal/IR fusion imaging</li>
+<li>Biometric monitoring for stress/fatigue alerts</li>
+<li>Sandstorm penetration mode</li>
+<li>Arctic temperature stabilization (-40°C to +55°C)</li>
+<li>Amphibious operation sensors</li>
+</ul>
+
+<h3>3. Command & Control Modernization</h3>
+<ul>
+<li>Predictive casualty estimation algorithms</li>
+<li>Automated MEDEVAC coordination</li>
+<li>Blockchain-verified intelligence streams</li>
+<li>Cognitive load management for commanders</li>
+</ul>
+
+<h3>4. Training & Simulation</h3>
+<ul>
+<li>Tactical scenario projection in AR</li>
+<li>After-action review with neural feedback</li>
+<li>Weapons handling correction via motion sensors</li>
+<li>Stress inoculation through biometric triggers</li>
+</ul>
+
+<h3>5. Medical & Survivability Advancements</h3>
+<ul>
+<li>Automatic tourniquet deployment detection</li>
+<li>Concussion severity instant diagnosis</li>
+<li>Telemedicine link to rear surgical teams</li>
+<li>Early infection detection through vital trends</li>
+</ul>
+
+<h3>6. Cybersecurity & Electronic Warfare</h3>
+<ul>
+<li>RF signature analysis for UAV detection</li>
+<li>EMP hardening for critical systems</li>
+<li>EEG-monitored mental fatigue prevention</li>
+</ul>
+
+<h3>Implementation Timeline</h3>
+<table>
+<tr><th>Phase</th><th>Duration</th><th>Key Deliverables</th></tr>
+<tr><td>1.0</td><td>2024</td><td>Basic HUD/communication integration</td></tr>
+<tr><td>2.0</td><td>2025-26</td><td>AI threat analysis + weapons sync</td></tr>
+<tr><td>3.0</td><td>2027-28</td><td>Neural interface prototypes</td></tr>
+<tr><td>4.0</td><td>2029+</td><td>Autonomous combat systems linkage</td></tr>
+</table>
+<p><b>Strategic Advantages:</b> 50% reduction in friendly fire, 40% faster decision cycles, 35% mission success rate improvement.</p>
+        `,
+        background: "pngtree-highquality-photograph-of-a-motorcycle-helmet-positioned-on-bikes-front-view-photo-image_39715890.jpg"
+    },
+    {
+        title: "Drone",
+        details: `
+<h2>Next-Generation Military Drone Systems</h2>
+
+<h3>1. Advanced Reconnaissance & Surveillance</h3>
+<ul>
+<li>24/7 all-weather operation with infrared, thermal, and multispectral imaging</li>
+<li>High-altitude persistent surveillance for up to 48 hours</li>
+<li>Stealth mode with radar-absorbent materials</li>
+<li>Live video feed encryption with quantum-resistant algorithms</li>
+</ul>
+
+<h3>2. Autonomous Combat Capabilities</h3>
+<ul>
+<li>AI-driven target recognition with 95% classification accuracy</li>
+<li>Swarm coordination for overwhelming strategic advantage</li>
+<li>Adaptive flight patterns to evade enemy countermeasures</li>
+<li>Smart munition delivery with centimeter-level GPS targeting</li>
+</ul>
+
+<h3>3. Logistics & Supply Chain Support</h3>
+<ul>
+<li>Rapid supply drop with precision landing in hostile zones</li>
+<li>Medical evacuation of small payloads (blood, vaccines, supplies)</li>
+<li>Disaster relief operations with autonomous navigation</li>
+<li>Under-5-minute deployment readiness</li>
+</ul>
+
+<h3>4. Electronic Warfare Integration</h3>
+<ul>
+<li>Signal jamming and communication disruption systems</li>
+<li>Enemy radar spoofing with AI-controlled decoys</li>
+<li>Cyber intrusion tools for battlefield network penetration</li>
+<li>RF signature triangulation for hidden asset detection</li>
+</ul>
+
+<h3>5. Command & Control Network</h3>
+<ul>
+<li>Satellite uplink for beyond-line-of-sight missions</li>
+<li>Multi-drone real-time coordination through secure mesh networks</li>
+<li>Integration with helmet HUDs for direct soldier-drone collaboration</li>
+<li>Predictive mission planning with AI simulations</li>
+</ul>
+
+<h3>6. Maintenance & Survivability</h3>
+<ul>
+<li>Self-diagnostic systems with predictive maintenance alerts</li>
+<li>Modular component replacement in under 15 minutes</li>
+<li>Emergency self-destruct to prevent technology capture</li>
+<li>EMP-hardened electronics for high-threat environments</li>
+</ul>
+
+<h3>Implementation Timeline</h3>
+<table>
+<tr><th>Phase</th><th>Duration</th><th>Key Deliverables</th></tr>
+<tr><td>1.0</td><td>2024</td><td>Enhanced reconnaissance drones</td></tr>
+<tr><td>2.0</td><td>2025-26</td><td>Autonomous targeting and logistics support</td></tr>
+<tr><td>3.0</td><td>2027-28</td><td>Swarm AI coordination and electronic warfare</td></tr>
+<tr><td>4.0</td><td>2029+</td><td>Fully integrated autonomous combat systems</td></tr>
+</table>
+
+<p><b>Strategic Advantages:</b> 70% faster mission execution, 60% reduction in soldier risk, and unparalleled battlefield intelligence superiority.</p>
+        `,
+        background: "Drones 1600x800.webp"
+    },
+  {
+    title: "Eyewear",
+    details: `
+<h2>The Future of Eyewear: Ultra-Tech Smart Glasses with AI Assistance</h2>
+
+<p>In the rapidly evolving world of wearable technology, futuristic eyewear is set to revolutionize how we interact with the digital and physical world. Imagine a pair of smart glasses that not only correct vision but also integrates AI assistance, real-time language translation, holographic projections, built-in cameras, UV and blue light protection, and sustainable materials. This next-generation eyewear is not just a fashion statement but a powerful tech companion designed for convenience, health, and sustainability.</p>
+
+<h3>1. Advanced AI Assistance & Smart Features</h3>
+<h4>a) Real-Time Language Translation</h4>
+<p>Translate languages in real time with AI-powered speech recognition and machine learning. Converts spoken words into text on the lens or audio through built-in speakers.</p>
+
+<h4>b) Virtual Assistant Integration</h4>
+<p>Powered by advanced AI, these glasses act as a personal assistant. Voice commands control reminders, directions, searches, or smart home devices.</p>
+
+<h4>c) Phone & App Control</h4>
+<p>Bluetooth connectivity enables notifications, calls, and touchless app control with gestures or voice commands.</p>
+
+<h3>2. High-Tech Visual & Audio Enhancements</h3>
+<h4>a) Built-In Cameras</h4>
+<p>Hands-free photography, video recording, live streaming, facial recognition, and object detection.</p>
+
+<h4>b) Holographic Projection Display</h4>
+<p>AR overlays for navigation, gaming, or professional use. Brightness adjusts automatically to ambient light.</p>
+
+<h4>c) Immersive Audio with Bone Conduction</h4>
+<p>Audio transmitted through bone conduction keeps ears free for ambient awareness. Built-in speakers provide high-quality sound.</p>
+
+<h3>3. Eye Protection & Health Monitoring</h3>
+<h4>a) UV & Blue Light Filtering Lenses</h4>
+<p>Blocks 100% of harmful UV rays and high-energy blue light. Adaptive tint eliminates the need for sunglasses.</p>
+
+<h4>b) Eye Fatigue Detection & Alerts</h4>
+<p>Monitors blink rate and eye movement. AI suggests breaks or activates soothing filters.</p>
+
+<h4>c) Health Tracking Sensors</h4>
+<p>Measures heart rate, blood oxygen levels, early detection of dry eye syndrome or migraines, syncing with health apps.</p>
+
+<h3>4. Sustainable & Durable Frame Materials</h3>
+<h4>a) Recycled & Eco-Friendly Frame Composition</h4>
+<p>Constructed from recycled carbon fiber-reinforced polyamide. Lightweight, durable, and eco-conscious.</p>
+
+<h4>b) Bio-Based Polycarbonate Alternative</h4>
+<p>Plant-based resins with high impact resistance, flexibility, and eco-friendly production.</p>
+
+<h4>c) Self-Healing Coating</h4>
+<p>Minor scratches heal when exposed to heat, maintaining a sleek appearance.</p>
+
+<h3>5. Additional Futuristic Features</h3>
+<h4>a) Solar Charging & Long Battery Life</h4>
+<p>Micro solar panels extend battery life; wireless charging allows 48+ hours use.</p>
+
+<h4>b) Modular Customization</h4>
+<p>Swap lenses and attach accessories like battery packs or microphones.</p>
+
+<h4>c) Emergency SOS & Safety Alerts</h4>
+<p>Fall detection triggers emergency alerts and provides audio guidance for visually impaired users.</p>
+
+<h3>6. What Can You Do with These Smart Glasses?</h3>
+<p>Applications include AR work/play, hands-free communication, AI personal assistant, health & wellness tracking, security, content creation, travel, sports coaching, and more.</p>
+
+<h3>7. Sector-Specific Applications</h3>
+<p>Healthcare, military, industrial engineering, corporate training, retail, aviation—all benefit from AR, AI, and real-time data processing.</p>
+
+<h3>Conclusion</h3>
+<p>These smart glasses are a convergence of AI, health tech, sustainability, and augmented reality. Early adopters gain unmatched productivity, global communication mastery, health optimization, unrivaled security, and cultural influence.</p>
+`,
+    image: "png-clipart-personal-protective-equipment-goggles-safety-sign-eye-protection-glasses-warning-sign-logo.png",
+    background: "Bose_Frames_Tenor_with_Mirrored_Blue_Lenses.jpg"
+},
+{
+        title: "Footwear",
+        details: `
+<h2>Revolutionary Footwear for Bunions and Flat Feet: A Health-Focused, Anatomically Designed Solution</h2>
+
+<h3>Introduction</h3>
+<p>Foot problems like bunions and flat feet affect millions worldwide, leading to chronic pain, joint misalignment, and mobility issues. Standard footwear often worsens discomfort. This next-generation, biomechanically optimized footwear offers:</p>
+<ul>
+<li>Anatomic arch support for flat feet</li>
+<li>Pressure-relief zones for bunions</li>
+<li>Acupuncture-inspired comfort technology</li>
+<li>Sustainable, recycled materials</li>
+</ul>
+
+<h3>1. Solving Bunions & Flat Feet</h3>
+<h4>For Flat Feet:</h4>
+<ul>
+<li>Dynamic Arch Support – 3D-molded, adjustable midsole</li>
+<li>Heel Stabilization – Deep heel cup</li>
+<li>Shock Absorption – Cushioned forefoot</li>
+</ul>
+<h4>For Bunions:</h4>
+<ul>
+<li>Wide Toe Box – Natural toe splay</li>
+<li>Bunion Relief Padding – Soft silicone gel</li>
+<li>Flexible, breathable upper</li>
+</ul>
+<h4>Acupuncture-Inspired Comfort:</h4>
+<ul>
+<li>Pressure Point Mapping – Reflexology nodes</li>
+<li>Massage Pods – Circulation boost</li>
+</ul>
+
+<h3>2. Top 10 Nations with Highest Demand</h3>
+<ol>
+<li>United States</li>
+<li>India</li>
+<li>China</li>
+<li>Brazil</li>
+<li>Japan</li>
+<li>Germany</li>
+<li>UK</li>
+<li>Mexico</li>
+<li>Russia</li>
+<li>UAE</li>
+</ol>
+
+<h3>3. Implementation Strategy</h3>
+<ul>
+<li>3D Foot Scanning for perfect fit</li>
+<li>Modular, replaceable parts</li>
+<li>Localized manufacturing</li>
+<li>Podiatrist partnerships</li>
+<li>Corporate wellness programs</li>
+</ul>
+
+<h3>4. Design Features</h3>
+<ul>
+<li>Midfoot Arch Cage (TPU support)</li>
+<li>Metatarsal Dome for weight distribution</li>
+<li>Rockered Sole for natural gait</li>
+<li>Meridian-Aligned Nodes</li>
+<li>Magnetic Therapy Inserts</li>
+<li>Antimicrobial recycled fabric</li>
+<li>Moisture-wicking lining</li>
+</ul>
+
+<h3>5. Sustainable Materials</h3>
+<ul>
+<li>Recycled PET (rPET) uppers</li>
+<li>Recycled rubber outsoles</li>
+<li>Cork footbeds</li>
+<li>Algae-based foam</li>
+<li>Plant-based dyes</li>
+</ul>
+
+<h3>Production Process</h3>
+<p>Custom fit via 3D scanning, zero-waste knitted uppers, embedded reflexology nodes, algae-based cushioning, and modular assembly for long-term sustainability.</p>
+
+<h3>6. UAE's Role in Production</h3>
+<ul>
+<li>High-tech factories in Dubai Industrial City & KEZAD</li>
+<li>Global logistics via Jebel Ali Port & Dubai International Airport</li>
+<li>Local recycling for rPET and rubber</li>
+<li>Biomechanics R&D partnerships</li>
+<li>Government support for health-tech innovation</li>
+</ul>
+
+<h3>Implementation Roadmap</h3>
+<ol>
+<li>Pilot hospital program</li>
+<li>In-store scanning in major malls</li>
+<li>Export to global markets</li>
+</ol>
+
+<p><b>Strategic Advantages:</b> Reduces pain, improves mobility, supports global health, promotes sustainability, and positions the UAE as a leader in orthopedic footwear innovation.</p>
+        `,
+        background: "1000_F_274056256_3I7cvSpoxRzMmnHVgeXZ8zLt58wN75Y0.jpg"
+    }
+
+];
+
+// Get title from query parameter
+const urlParams = new URLSearchParams(window.location.search);
+const title = urlParams.get('title');
+
+// Find the matching item
+const item = contents.find(c => c.title.toLowerCase() === title?.toLowerCase());
+
+// Set background and content
+if (item) {
+    document.body.style.backgroundImage = `url('${item.background}')`;
+    document.getElementById('details-container').innerHTML = item.details;
+} else {
+    document.getElementById('details-container').innerHTML = "<h1>Item not found</h1>";
+}
+</script>
+
+</body>
+</html>
